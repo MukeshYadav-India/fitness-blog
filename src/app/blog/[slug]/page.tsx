@@ -1,71 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import WhatsAppShareButton from "./share-button";
-
-const MOCK_POSTS = [
-  {
-    slug: "5-best-compound-lifts",
-    title: "5 Best Compound Lifts for Building Strength",
-    author: "Mukesh Yadav",
-    category: "Strength",
-    tags: ["barbell", "powerlifting", "beginner"],
-    coverImage: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80",
-    publishedAt: "2026-04-10",
-    body: `Compound lifts recruit multiple muscle groups at once, making them the most efficient movements for building overall strength and muscle mass.
-
-## 1. Squat
-
-The squat is the king of lower-body exercises. It works your quads, hamstrings, glutes, and core simultaneously. Start with bodyweight or a goblet squat before progressing to a barbell back squat.
-
-## 2. Deadlift
-
-The deadlift trains your entire posterior chain — hamstrings, glutes, erectors, and traps. Keep your spine neutral and drive through your heels.
-
-## 3. Bench Press
-
-The bench press is the premier upper-body push movement. It targets the chest, shoulders, and triceps. Control the descent and press explosively.
-
-## 4. Overhead Press
-
-Pressing overhead builds shoulder strength and stability that carries over to almost every other lift. Keep your core tight and avoid hyperextending your lower back.
-
-## 5. Barbell Row
-
-A horizontal pull to balance all that pressing. The barbell row builds a thick back and biceps while reinforcing good posture.
-
----
-
-Programme these five movements 2–3 times per week, progressively adding weight, and you'll build a strong foundation for any fitness goal.`,
-  },
-  {
-    slug: "hiit-vs-steady-state-cardio",
-    title: "HIIT vs Steady-State Cardio: Which is Right for You?",
-    author: "Mukesh Yadav",
-    category: "Cardio",
-    tags: ["hiit", "running", "fat loss"],
-    coverImage: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=1200&q=80",
-    publishedAt: "2026-04-15",
-    body: `Both HIIT and steady-state cardio have their place in a well-rounded fitness plan. Here's how to choose.
-
-## What is HIIT?
-
-High-Intensity Interval Training alternates short bursts of maximum effort with brief recovery periods. A typical session lasts 20–30 minutes.
-
-**Pros:** Time-efficient, elevates metabolism post-workout, improves VO2 max quickly.
-**Cons:** Hard on joints, requires adequate recovery time.
-
-## What is Steady-State Cardio?
-
-Steady-state means maintaining a consistent, moderate intensity for an extended period — think a 45-minute jog or bike ride.
-
-**Pros:** Lower injury risk, easier to recover from, good for beginners.
-**Cons:** Takes more time, body adapts quickly.
-
-## The Verdict
-
-Use HIIT when time is short and you want a metabolic boost. Use steady-state on recovery days or when you want to build aerobic base without taxing your nervous system. Most people benefit from a mix of both.`,
-  },
-];
+import { getPostBySlug } from "@/lib/posts";
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("en-US", {
@@ -97,7 +33,7 @@ function renderBody(body: string) {
 
 export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   const { slug } = await props.params;
-  const post = MOCK_POSTS.find((p) => p.slug === slug);
+  const post = getPostBySlug(slug);
 
   if (!post) notFound();
 

@@ -1,3 +1,5 @@
+import { redis, REDIS_KEYS } from "./redis";
+
 export type Post = {
   slug: string;
   title: string;
@@ -111,4 +113,28 @@ Consistency with nutrition is as important as consistency in the gym. Track your
 
 export function getPostBySlug(slug: string): Post | undefined {
   return POSTS.find((p) => p.slug === slug);
+}
+
+export async function getAllPosts(): Promise<Post[]> {
+  if (!redis) return POSTS;
+  try {
+    const raw = await redis.lrange(REDIS_KEYS.postsList, 0, -1);
+    const redisPosts = raw as unknown as Post[];
+    return [...redisPosts, ...POSTS];
+  } catch {
+    return POSTS;
+  }
+}
+
+export async function getPostBySlugFromAll(slug: string): Promise<Post | undefined> {
+  const staticPost = POSTS.find((p) => p.slug === slug);
+  if (staticPost) return staticPost;
+  if (!redis) return undefined;
+  try {
+    const raw = await redis.get(REDIS_KEYS.postBySlug(slug));
+    if (!raw) return undefined;
+    return raw as unknown as Post;
+  } catch {
+    return undefined;
+  }
 }

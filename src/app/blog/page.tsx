@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { POSTS } from "@/lib/posts";
+import { getAllPosts } from "@/lib/posts";
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("en-US", {
@@ -10,7 +10,9 @@ function formatDate(dateStr: string) {
   });
 }
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getAllPosts();
+
   return (
     <main className="max-w-3xl mx-auto px-4 py-12">
       <h1 className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-2">
@@ -21,7 +23,7 @@ export default function BlogPage() {
       </p>
 
       <div className="flex flex-col gap-10">
-        {POSTS.map((post) => (
+        {posts.map((post) => (
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}

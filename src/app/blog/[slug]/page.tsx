@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import WhatsAppShareButton from "./share-button";
-import { getPostBySlug } from "@/lib/posts";
+import { getPostBySlugFromAll } from "@/lib/posts";
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("en-US", {
@@ -33,7 +33,7 @@ function renderBody(body: string) {
 
 export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   const { slug } = await props.params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlugFromAll(slug);
 
   if (!post) notFound();
 
